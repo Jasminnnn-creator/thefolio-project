@@ -16,7 +16,7 @@ connectDB();
 app.use(cors({ 
   origin: [
     'http://localhost:3000', 
-    'https://thefolio-project.vercel.app'
+    'https://thefolio-project-opal.vercel.app/
     ],
   credentials: true }));
 app.use(express.json());
