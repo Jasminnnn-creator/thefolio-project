@@ -1,0 +1,691 @@
+/* =======================
+   GLOBAL STYLES
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #EDF4F2;
+  color: #31473A;
+  line-height: 1.6;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Center all headings */
+h1, h2, h3 {
+  text-align: center;
+  color: #31473A;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #31473A;
+  color: #EDF4F2;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  color: #EDF4F2;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  color: #7C8363;
+}
+
+.navbar-brand a {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Logout button smaller */
+.btn-logout {
+  background: #7C8363;
+  color: #EDF4F2;
+  border: none;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* =======================
+   HERO SECTION
+======================= */
+.hero {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  max-width: 1000px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 280px;
+  border-radius: 10px;
+}
+
+.hero-text {
+  max-width: 500px;
+  text-align: center;
+}
+
+/* =========================
+   FIX UPLOADED POST IMAGES (ADMIN + POSTS)
+========================= */
+
+.post-card img,
+.post-page img,
+.edit-post-page img,
+.admin-page img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.admin-page img {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.post-card img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* =======================
+   POSTS SECTION
+======================= */
+.home-posts {
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.post-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.post-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+blockquote {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px 25px;
+  background: #fff;
+  border-left: 6px solid #7C8363;
+  border-radius: 10px;
+  font-style: italic;
+  color: #31473A;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+  position: relative;
+}
+
+/* optional quotation marks styling */
+blockquote::before {
+  content: "“";
+  font-size: 3rem;
+  color: #7C8363;
+  position: absolute;
+  top: -10px;
+  left: 15px;
+}
+
+blockquote::after {
+  content: "”";
+  font-size: 3rem;
+  color: #7C8363;
+  position: absolute;
+  bottom: -25px;
+  right: 15px;
+}
+
+/* =======================
+   CONTACT PAGE
+======================= */
+.form-container {
+  width: 100%;
+  max-width: 400px; /* SHORTER CONTACT FORM */
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #7C8363;
+  border-radius: 5px;
+}
+
+/* =======================
+   BUTTONS (SMALL STYLE)
+======================= */
+button,
+.login-btn,
+.register-btn,
+.create-post-page button,
+.profile-page button,
+.admin-page button {
+  background: #31473A;
+  color: #EDF4F2;
+  border: none;
+  padding: 6px 12px; /* SMALL BUTTONS */
+  font-size: 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #7C8363;
+}
+
+/* =======================
+   LOGIN PAGE FIX
+======================= */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 350px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Align text LEFT like Contact page */
+.login-card .form-group {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.login-card label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+  color: #31473A;
+}
+
+/* Inputs full width */
+.login-card input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #7C8363;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* CENTER BUTTON ONLY */
+.login-btn {
+  display: block;
+  margin: 15px auto 0 auto; /* CENTER */
+  background: #31473A;
+  color: #EDF4F2;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background: #7C8363;
+}
+
+/* =======================
+   REGISTER PAGE FIX
+======================= */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 350px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* LEFT aligned like Contact */
+.register-card .form-group {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.register-card label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+  color: #31473A;
+}
+
+.register-card input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #7C8363;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* CENTER BUTTON */
+.register-btn {
+  display: block;
+  margin: 15px auto 0 auto; /* CENTER */
+  background: #31473A;
+  color: #EDF4F2;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.register-btn:hover {
+  background: #7C8363;
+}
+
+/* =======================
+   LOGIN / REGISTER
+======================= */
+.login-container,
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.login-card,
+.register-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+}
+
+/* =======================
+   PROFILE (FACEBOOK STYLE)
+======================= */
+.profile-page {
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+
+.profile-pic-preview {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%; /* FACEBOOK STYLE */
+  object-fit: cover;
+  border: 3px solid #7C8363;
+  margin-bottom: 10px;
+}
+
+/* =======================
+   ABOUT PAGE IMAGES
+======================= */
+.image-wrapper img {
+  width: 200px; /* smaller images */
+  border-radius: 10px;
+  margin: 10px auto;
+  display: block;
+}
+
+/* =======================
+   CONTACT TABLE
+======================= */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #7C8363;
+}
+
+/* =======================
+   ADMIN DASHBOARD
+======================= */
+.admin-page {
+  padding: 20px;
+  text-align: center;
+}
+
+.admin-tabs button {
+  margin: 5px;
+  padding: 5px 10px; /* SMALL BUTTONS */
+  font-size: 0.8rem;
+}
+
+.admin-table button {
+  padding: 4px 8px; /* EVEN SMALLER */
+  font-size: 0.7rem;
+}
+/* =======================
+   CREATE POST PAGE (FIXED)
+======================= */
+.create-post-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 15px;
+  min-height: 80vh;
+}
+
+/* Title */
+.create-post-page h2 {
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+/* Form Card */
+.create-post-page form {
+  width: 100%;
+  max-width: 400px; /* SMALLER BOX */
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Inputs */
+.create-post-page input,
+.create-post-page textarea {
+  width: 100%;
+  padding: 8px;
+  font-size: 0.85rem;
+  border: 1px solid #7C8363;
+  border-radius: 6px;
+  outline: none;
+}
+
+/* Make textarea nicer */
+.create-post-page textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+/* Labels */
+.create-post-page label {
+  font-size: 0.8rem;
+  color: #31473A;
+}
+
+/* Publish button */
+.create-post-page button {
+  background: #31473A;
+  color: #EDF4F2;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.create-post-page button:hover {
+  background: #7C8363;
+}
+
+/* Error message */
+.error-msg {
+  color: red;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* =========================
+   POST PAGE CLEAN LAYOUT
+========================= */
+
+.post-page {
+  background: #fff;
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* post image */
+.post-page .post-image {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+/* title */
+.post-page h1 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* author info */
+.post-page small {
+  display: block;
+  text-align: center;
+  color: #7C8363;
+  margin-bottom: 20px;
+}
+
+/* post content */
+.post-body {
+  margin-top: 15px;
+  text-align: justify;
+  line-height: 1.8;
+}
+
+/* each paragraph spacing */
+.post-body p {
+  margin-bottom: 12px;
+}
+
+/* =======================
+   POST ACTION BUTTON BASE STYLE
+   (EDIT + DELETE SAME LOOK)
+======================= */
+.post-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+/* Shared style for BOTH buttons */
+.btn-edit,
+.btn-danger {
+  display: inline-block;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s ease;
+}
+
+/* EDIT BUTTON */
+.btn-edit {
+  background: #31473A;
+  color: #EDF4F2;
+}
+
+/* DELETE BUTTON */
+.btn-danger {
+  background: #31473A;
+  color: #EDF4F2;
+}
+
+/* Hover SAME behavior style */
+.btn-edit:hover,
+.btn-danger:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* =========================
+   COMMENTS SECTION
+========================= */
+
+.comments-section {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+}
+
+.comment {
+  background: #EDF4F2;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.comment-form textarea {
+  margin-top: 10px;
+}
+
+/* =========================
+   COMMENT BUTTON SMALL
+========================= */
+
+.btn-sm-danger {
+  background: #b30000;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  border-radius: 5px;
+}
+
+/* =======================
+   MOBILE RESPONSIVE
+======================= */
+@media (max-width: 600px) {
+  .create-post-page form {
+    width: 90%;
+  }
+}
+
+/* =======================
+   COMMENTS
+======================= */
+.comment {
+  background: #EDF4F2;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* =======================
+   FOOTER
+======================= */
+footer {
+  background: #31473A;
+  color: #EDF4F2;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+/* =======================
+   RESPONSIVE DESIGN
+======================= */
+@media (max-width: 768px) {
+
+  .hero-container {
+    flex-direction: column;
+  }
+
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-container {
+    width: 90%;
+  }
+}
