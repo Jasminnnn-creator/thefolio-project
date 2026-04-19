@@ -4,6 +4,13 @@ const cors = require('cors');
 const path = require('path');
 const connectDB = require('./config/db');
 
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send('Hello from my backend server! 🚀');
+});
+
 const authRoutes = require('./routes/auth.routes');
 const postRoutes = require('./routes/post.routes');
 const commentRoutes = require('./routes/comment.routes');
