@@ -4,13 +4,6 @@ const cors = require('cors');
 const path = require('path');
 const connectDB = require('./config/db');
 
-const express = require('express');
-const app = express();
-
-app.get('/', (req, res) => {
-  res.send('Hello from my backend server! 🚀');
-});
-
 const authRoutes = require('./routes/auth.routes');
 const postRoutes = require('./routes/post.routes');
 const commentRoutes = require('./routes/comment.routes');
@@ -23,7 +16,7 @@ connectDB();
 app.use(cors({ 
   origin: [
     'http://localhost:3000', 
-    'https://thefolio-project-opal.vercel.app/
+    'https://thefolio-project-opal.vercel.app/'
     ],
   credentials: true }));
 app.use(express.json());
